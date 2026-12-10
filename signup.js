@@ -21,7 +21,7 @@ function usernameIsOk(text) {
 }
 
 // Sign up button: checks everything, then makes the account
-// (it starts as "pending")
+// (new accounts get access right away)
 async function signUp() {
     var firstName = document.getElementById("first-name").value.trim();
     var lastName = document.getElementById("last-name").value.trim();
@@ -88,7 +88,8 @@ async function signUp() {
     }
 
     if (result.data.session) {
-        showMessage("Account created! Your access request is pending approval.", "good");
+        // logged in already, so go straight to the vocab page
+        window.location.href = "colloquial.html";
     } else {
         showMessage("Account created! Check your email to confirm it, then log in.", "good");
     }

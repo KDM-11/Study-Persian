@@ -4,7 +4,7 @@
 // ============================================================
 
 var messages = {
-    loggedout: "Create a free account to request access. Once you are approved, Colloquial mode unlocks here.",
+    loggedout: "Create a free account to unlock the vocabulary page.",
     pending: "Your request is pending. Come back once you have been approved.",
     denied: "Your request was not approved."
 };
@@ -47,25 +47,40 @@ async function loadCards() {
     }
 
     for (var i = 0; i < result.data.length; i++) {
-        box.appendChild(makeCard(result.data[i]));
+        var row = result.data[i];
+        // skip rows that are still blank in the database
+        if (row.word || row.english) {
+            box.appendChild(makeCard(row));
+        }
     }
 }
 
-// Makes one card: formal, casual, pronunciation, English
+// Makes one card: Persian, pronunciation, English, then casual
 function makeCard(row) {
     var card = document.createElement("div");
-    card.className = "read-card colloquial-card";
+    card.className = "read-card vocab-card";
 
-    card.appendChild(makeLine("english", row.english, false));
-    card.appendChild(makeLine("word", row.word, true));
-    card.appendChild(makeLine("colloquial", row.colloquial, true));
-    card.appendChild(makeLine("pron", row.pron, false));
+    addLine(card, "vocab-word", row.word, true);
+    addLine(card, "vocab-pron", row.pron, false);
+    addLine(card, "vocab-english", row.english, false);
+
+    if (row.colloquial) {
+        var casual = document.createElement("div");
+        casual.className = "vocab-casual";
+        addLine(casual, "vocab-label", "Casual", false);
+        addLine(casual, "vocab-casual-word", row.colloquial, true);
+        card.appendChild(casual);
+    }
 
     return card;
 }
 
-// Makes one line of text. isPersian = true makes it right-to-left
-function makeLine(className, text, isPersian) {
+// Adds one line of text, but only if there is something to show.
+// isPersian = true makes it right-to-left
+function addLine(parent, className, text, isPersian) {
+    if (!text) {
+        return;
+    }
     var line = document.createElement("p");
     line.className = className;
     line.textContent = text;
@@ -73,7 +88,7 @@ function makeLine(className, text, isPersian) {
         line.lang = "fa";
         line.dir = "rtl";
     }
-    return line;
+    parent.appendChild(line);
 }
 
 loadPage();

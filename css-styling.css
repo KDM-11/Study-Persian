@@ -638,15 +638,56 @@ footer {
     font-size: 64px;
 }
 
-/* Colloquial cards */
-.colloquial-card {
-    margin-bottom: 15px;
+/* Vocabulary cards */
+#cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
 }
 
-.colloquial-card .formal {
+.vocab-card {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.vocab-card p {
+    margin: 0;
+}
+
+.vocab-word {
+    font-size: 36px;
+    line-height: 1.7;
+    color: #9b2226;
+}
+
+.vocab-pron {
+    font-style: italic;
+    color: #0b5d6b;
+}
+
+.vocab-english {
     font-size: 20px;
-    color: #777777;
-    margin: 0 0 8px;
+    font-weight: bold;
+    margin-top: 8px !important;
+}
+
+/* Casual version sits at the bottom of the card */
+.vocab-casual {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.vocab-label {
+    font-size: 14px;
+    color: #0b5d6b;
+    border-top: 1px solid #d9c9a8;
+    padding-top: 8px;
+}
+
+.vocab-casual-word {
+    font-size: 26px;
+    line-height: 1.7;
 }
 
 /* hyperlink for easter egg and formatting */
